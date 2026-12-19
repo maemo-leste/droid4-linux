@@ -772,25 +772,28 @@ static int mmc_compare_ext_csds(struct mmc_card *card, unsigned bus_width)
 		(card->ext_csd.raw_sectors[2] ==
 			bw_ext_csd[EXT_CSD_SEC_CNT + 2]) &&
 		(card->ext_csd.raw_sectors[3] ==
-			bw_ext_csd[EXT_CSD_SEC_CNT + 3]) &&
-		(card->ext_csd.raw_pwr_cl_52_195 ==
-			bw_ext_csd[EXT_CSD_PWR_CL_52_195]) &&
-		(card->ext_csd.raw_pwr_cl_26_195 ==
-			bw_ext_csd[EXT_CSD_PWR_CL_26_195]) &&
-		(card->ext_csd.raw_pwr_cl_52_360 ==
-			bw_ext_csd[EXT_CSD_PWR_CL_52_360]) &&
-		(card->ext_csd.raw_pwr_cl_26_360 ==
-			bw_ext_csd[EXT_CSD_PWR_CL_26_360]) &&
-		(card->ext_csd.raw_pwr_cl_200_195 ==
-			bw_ext_csd[EXT_CSD_PWR_CL_200_195]) &&
-		(card->ext_csd.raw_pwr_cl_200_360 ==
-			bw_ext_csd[EXT_CSD_PWR_CL_200_360]) &&
-		(card->ext_csd.raw_pwr_cl_ddr_52_195 ==
-			bw_ext_csd[EXT_CSD_PWR_CL_DDR_52_195]) &&
-		(card->ext_csd.raw_pwr_cl_ddr_52_360 ==
-			bw_ext_csd[EXT_CSD_PWR_CL_DDR_52_360]) &&
-		(card->ext_csd.raw_pwr_cl_ddr_200_360 ==
-			bw_ext_csd[EXT_CSD_PWR_CL_DDR_200_360]));
+			bw_ext_csd[EXT_CSD_SEC_CNT + 3]));
+
+	/* raw_pwr_cl_* are only decoded for EXT_CSD rev >= 4 */
+	if (!err && card->ext_csd.rev >= 4)
+		err = !((card->ext_csd.raw_pwr_cl_52_195 ==
+				bw_ext_csd[EXT_CSD_PWR_CL_52_195]) &&
+			(card->ext_csd.raw_pwr_cl_26_195 ==
+				bw_ext_csd[EXT_CSD_PWR_CL_26_195]) &&
+			(card->ext_csd.raw_pwr_cl_52_360 ==
+				bw_ext_csd[EXT_CSD_PWR_CL_52_360]) &&
+			(card->ext_csd.raw_pwr_cl_26_360 ==
+				bw_ext_csd[EXT_CSD_PWR_CL_26_360]) &&
+			(card->ext_csd.raw_pwr_cl_200_195 ==
+				bw_ext_csd[EXT_CSD_PWR_CL_200_195]) &&
+			(card->ext_csd.raw_pwr_cl_200_360 ==
+				bw_ext_csd[EXT_CSD_PWR_CL_200_360]) &&
+			(card->ext_csd.raw_pwr_cl_ddr_52_195 ==
+				bw_ext_csd[EXT_CSD_PWR_CL_DDR_52_195]) &&
+			(card->ext_csd.raw_pwr_cl_ddr_52_360 ==
+				bw_ext_csd[EXT_CSD_PWR_CL_DDR_52_360]) &&
+			(card->ext_csd.raw_pwr_cl_ddr_200_360 ==
+				bw_ext_csd[EXT_CSD_PWR_CL_DDR_200_360]));
 
 	if (err)
 		err = -EINVAL;
