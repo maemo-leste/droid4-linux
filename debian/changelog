@@ -1,3 +1,11 @@
+omap-linux (6.18.69.0-1) unstable; urgency=medium
+
+  * new upstream release
+  * mmc: core: Skip power class compare in mmc_compare_ext_csds() for
+    EXT_CSD rev < 4
+
+ -- Ivaylo Dimitrov <ivo.g.dimitrov.75@gmail.com>  Sun, 20 Dec 2026 13:40:33 +0200
+
 omap-linux (6.18.51.2-1) unstable; urgency=medium
 
   * ASoC: cpcap: model the output routes as mixers instead of muxes
